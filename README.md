@@ -85,3 +85,70 @@ Este proyecto trata la infraestructura como parte del alpha.
 
 ## 👤Autora
 Flavia Hepp Proyecto de SQL aplicó un análisis de riesgo basado en eventos.
+
+***
+⚙️ **Optimizar eventos no es trivial… hasta que diseñás bien el índice**
+
+En sistemas financieros, los eventos corporativos son clave:
+
+📊 earnings
+💰 dividendos
+⚖️ problemas regulatorios
+
+Pero también son uno de los datos más difíciles de consultar eficientemente.
+
+---
+
+📌 En este caso, una optimización clave:
+
+```sql
+CREATE INDEX idx_eventos_tiempo
+ON eventos_corporativos (ticker_id, fecha, tipo_evento);
+```
+
+---
+
+💡 ¿Por qué este diseño?
+
+Porque las consultas suelen necesitar:
+
+👉 Filtrar por activo (`ticker_id`)
+👉 Ubicar eventos en el tiempo (`fecha`)
+👉 Diferenciar por tipo (`tipo_evento`)
+
+---
+
+🚀 ¿Qué logra este índice?
+
+* Búsquedas mucho más rápidas de eventos específicos
+* Mejor performance en análisis event-driven
+* Joins más eficientes con precios e indicadores
+
+---
+
+🧠 Ejemplos donde impacta directamente:
+
+✔️ Estudios de earnings
+✔️ Análisis pre/post evento
+✔️ Modelos de reacción del mercado
+✔️ Backtesting de estrategias basadas en noticias
+
+---
+
+🚨 Insight clave:
+**No todos los datos son iguales…
+los eventos necesitan contexto para ser útiles.**
+
+---
+
+📉 Y ese contexto (qué, cuándo, sobre qué activo)
+también tiene que estar optimizado.
+
+---
+
+🧠 En data engineering para finanzas, no solo importa almacenar datos…
+importa **cómo los hacés consultables en tiempo real**.
+
+---
+
+#DataEngineering #Quant #SQL #EventDriven #DataScience #Trading #Finanzas
